@@ -1,0 +1,27 @@
+{
+  "name": "synthetic_response_curve",
+  "source": {
+    "path": "examples/synthetic_measurements.csv"
+  },
+  "chart": "scatter",
+  "x": "concentration_uM",
+  "y": "response_mV",
+  "hue": "group",
+  "trendline": true,
+  "units": {
+    "concentration_uM": "uM",
+    "response_mV": "mV"
+  },
+  "title": "Synthetic concentration-response measurements",
+  "x_label": "Concentration (uM)",
+  "y_label": "Response (mV)",
+  "width_mm": 85,
+  "height_mm": 65,
+  "dpi": 600,
+  "statistical_note": "Points are individual synthetic samples; dashed lines are separate ordinary least-squares linear fits within each group. No inferential significance test is performed.",
+  "caption": "This is a synthetic minimum interface example, not an official test case or a scientific claim.",
+  "cleaning": {
+    "dropna": ["concentration_uM", "response_mV", "group"]
+  },
+  "synthetic_example": true
+}

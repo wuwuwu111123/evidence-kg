@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research Figure Audit specification",
+  "type": "object",
+  "required": ["name", "source", "chart"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "source": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {"type": "string"},
+        "table": {"type": ["string", "null"]},
+        "query": {"type": ["string", "null"]},
+        "sheet": {"type": ["string", "integer", "null"]},
+        "encoding": {"type": ["string", "null"]},
+        "separator": {"type": "string"},
+        "na_values": {"type": ["array", "string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "chart": {"enum": ["scatter", "line", "bar", "hist", "box", "correlation"]},
+    "x": {"type": ["string", "null"]},
+    "y": {"type": ["string", "null"]},
+    "hue": {"type": ["string", "null"]},
+    "columns": {"type": "array", "items": {"type": "string"}},
+    "units": {"type": "object", "additionalProperties": {"type": "string"}},
+    "x_label": {"type": ["string", "null"]},
+    "y_label": {"type": ["string", "null"]},
+    "title": {"type": ["string", "null"]},
+    "caption": {"type": ["string", "null"]},
+    "width_mm": {"type": "number", "exclusiveMinimum": 0},
+    "height_mm": {"type": "number", "exclusiveMinimum": 0},
+    "dpi": {"type": "integer", "minimum": 300},
+    "font_size": {"type": "number", "minimum": 5},
+    "bins": {"type": ["integer", "string", "array"], "minimum": 1},
+    "agg": {"enum": ["mean", "median", "min", "max", "sum", "count", null]},
+    "error": {"enum": ["sd", "se", "ci95", null]},
+    "error_definition": {"type": ["string", "null"]},
+    "identity_line": {"type": "boolean"},
+    "trendline": {"type": "boolean"},
+    "method": {"enum": ["pearson", "spearman", "kendall"]},
+    "log_x": {"type": "boolean"},
+    "log_y": {"type": "boolean"},
+    "log_note": {"type": ["string", "null"]},
+    "statistical_note": {"type": ["string", "null"]},
+    "cleaning": {"type": "object"},
+    "synthetic_example": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}

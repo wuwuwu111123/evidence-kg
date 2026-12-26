@@ -1,0 +1,13 @@
+﻿sample_id,group,concentration_uM,response_mV
+S01,Control,0.5,11.2
+S02,Control,1.0,21.0
+S03,Control,1.5,30.8
+S04,Control,2.0,42.4
+S05,Control,2.5,51.1
+S06,Control,3.0,61.8
+S07,Treated,0.5,14.1
+S08,Treated,1.0,26.2
+S09,Treated,1.5,39.3
+S10,Treated,2.0,52.8
+S11,Treated,2.5,66.4
+S12,Treated,3.0,79.1

@@ -1,0 +1,33 @@
+{
+  "case_id": "synthetic-public-interface-demo",
+  "is_synthetic_example": true,
+  "status": "success",
+  "analysis_result": {
+    "figure": "synthetic_response_curve.png",
+    "vector_figures": ["synthetic_response_curve.svg", "synthetic_response_curve.pdf"],
+    "plot_data": "synthetic_response_curve_plot_data.csv",
+    "statistics": "synthetic_response_curve_stats.json",
+    "caption": "synthetic_response_curve_caption.md",
+    "pearson_r": "computed at runtime; see statistics JSON"
+  },
+  "sources": [
+    {
+      "input": "examples/synthetic_measurements.csv",
+      "sha256": "computed at runtime; see figure manifest"
+    }
+  ],
+  "uncertainty": [],
+  "limitations": [
+    "Synthetic interface demonstration only; not official case data or a benchmark result"
+  ],
+  "change_records": [
+    {
+      "operation": "dropna",
+      "columns": ["concentration_uM", "response_mV", "group"],
+      "rows_removed": 0
+    }
+  ],
+  "quality": {
+    "validation": "pass when generated artifacts and hashes are intact"
+  }
+}
