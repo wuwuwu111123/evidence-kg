@@ -1,0 +1,8 @@
+[PAGE 1]
+Replication of Method B
+
+1 Methods
+We evaluated Method B (MB) on Dataset D using F1. We used Method B (MB) for the replication experiment. Alex Doe reviewed the replication.
+
+2 Results
+Under the replication setting, Method B (MB) achieved F1 0.90 on Dataset D.

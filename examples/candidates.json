@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic_example": true,
+  "theme": "Evidence-bound comparison of citation classification methods",
+  "nodes": [
+    {
+      "candidate_id": "n-paper-01",
+      "type": "Paper",
+      "name": "Evidence Graphs for Scientific Comparison",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0001:para001", "quote": "Evidence Graphs for Scientific Comparison"}]
+    },
+    {
+      "candidate_id": "n-paper-02",
+      "type": "Paper",
+      "name": "Replication of Method B",
+      "evidence": [{"doc_id": "paper-02", "paragraph_id": "paper-02:p0001:para001", "quote": "Replication of Method B"}]
+    },
+    {
+      "candidate_id": "n-method-a",
+      "type": "Method",
+      "name": "Method A",
+      "aliases": ["MA"],
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0001:para003", "quote": "Method A (MA)"}]
+    },
+    {
+      "candidate_id": "n-method-b",
+      "type": "Method",
+      "name": "Method B",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0002:para002", "quote": "Method B"}]
+    },
+    {
+      "candidate_id": "n-mb",
+      "type": "Method",
+      "name": "MB",
+      "evidence": [{"doc_id": "paper-02", "paragraph_id": "paper-02:p0001:para003", "quote": "Method B (MB)"}]
+    },
+    {
+      "candidate_id": "n-dataset-d",
+      "type": "Dataset",
+      "name": "Dataset D",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0001:para003", "quote": "Dataset D"}]
+    },
+    {
+      "candidate_id": "n-metric-f1",
+      "type": "Metric",
+      "name": "F1",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0001:para003", "quote": "F1"}]
+    },
+    {
+      "candidate_id": "n-conclusion-c",
+      "type": "Conclusion",
+      "name": "Conclusion C: attention improves citation classification",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0002:para003", "quote": "Conclusion C: attention improves citation classification"}]
+    },
+    {
+      "candidate_id": "n-researcher-01",
+      "type": "Researcher",
+      "name": "Alex Doe",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0001:para003", "quote": "Alex Doe"}]
+    },
+    {
+      "candidate_id": "n-researcher-02",
+      "type": "Researcher",
+      "name": "Alex Doe",
+      "evidence": [{"doc_id": "paper-02", "paragraph_id": "paper-02:p0001:para003", "quote": "Alex Doe"}]
+    }
+  ],
+  "alias_links": [
+    {
+      "source": "n-mb",
+      "target": "n-method-b",
+      "reason": "The paper explicitly defines MB as the abbreviation of Method B",
+      "evidence": [{"doc_id": "paper-02", "paragraph_id": "paper-02:p0001:para003", "quote": "Method B (MB)"}]
+    }
+  ],
+  "edges": [
+    {
+      "candidate_id": "e-use-a",
+      "subject": "n-paper-01",
+      "predicate": "USES",
+      "object": "n-method-a",
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0001:para003", "quote": "We propose Method A (MA) for citation classification."}]
+    },
+    {
+      "candidate_id": "e-use-b-01",
+      "subject": "n-paper-01",
+      "predicate": "USES",
+      "object": "n-method-b",
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0002:para002", "quote": "We used Method B on Dataset D."}]
+    },
+    {
+      "candidate_id": "e-use-b-02",
+      "subject": "n-paper-02",
+      "predicate": "USES",
+      "object": "n-mb",
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "evidence": [{"doc_id": "paper-02", "paragraph_id": "paper-02:p0001:para003", "quote": "We used Method B (MB) for the replication experiment."}]
+    },
+    {
+      "candidate_id": "e-eval-b",
+      "subject": "n-method-b",
+      "predicate": "EVALUATES_ON",
+      "object": "n-dataset-d",
+      "conditions": {"doc_id": "paper-02"},
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "evidence": [{"doc_id": "paper-02", "paragraph_id": "paper-02:p0001:para003", "quote": "We evaluated Method B (MB) on Dataset D using F1."}]
+    },
+    {
+      "candidate_id": "e-metric-b",
+      "subject": "n-method-b",
+      "predicate": "MEASURED_BY",
+      "object": "n-metric-f1",
+      "conditions": {"doc_id": "paper-02", "dataset": "Dataset D"},
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "evidence": [{"doc_id": "paper-02", "paragraph_id": "paper-02:p0001:para003", "quote": "We evaluated Method B (MB) on Dataset D using F1."}]
+    },
+    {
+      "candidate_id": "e-outperform",
+      "subject": "n-method-b",
+      "predicate": "OUTPERFORMS",
+      "object": "n-method-a",
+      "conditions": {
+        "dataset": "Dataset D",
+        "metric": "F1",
+        "setting": "identical fine-tuning conditions",
+        "basis": "numeric_values",
+        "subject_value": 0.88,
+        "object_value": 0.85,
+        "higher_is_better": true
+      },
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0002:para002", "quote": "On Dataset D, Method B achieved F1 0.88 compared with Method A 0.85 under identical fine-tuning conditions."}]
+    },
+    {
+      "candidate_id": "e-support-c",
+      "subject": "n-paper-01",
+      "predicate": "SUPPORTS",
+      "object": "n-conclusion-c",
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "evidence": [{"doc_id": "paper-01", "paragraph_id": "paper-01:p0002:para003", "quote": "This experiment supports Conclusion C: attention improves citation classification."}]
+    }
+  ]
+}

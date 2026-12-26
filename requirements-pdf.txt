@@ -1,0 +1,3 @@
+# Optional PDF text extraction dependencies from PyPI; either library can be used at runtime.
+PyMuPDF>=1.23,<2
+pypdf>=4,<7

@@ -1,0 +1,1 @@
+{"review_type": "possible_same_name_conflict", "normalized_name": "alex doe", "node_ids": ["researcher-77ec21919064", "researcher-d97661b11d12"], "reason": "Researchers with the same name were not merged without identity evidence"}

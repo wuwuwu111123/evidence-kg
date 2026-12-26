@@ -1,0 +1,122 @@
+{
+  "query": {
+    "type": "compare",
+    "method": "Method B",
+    "dataset": "Dataset D",
+    "metric": "F1",
+    "direction": "outperforms"
+  },
+  "answer": "找到 1 条有直接证据的比较关系。",
+  "edges": [
+    {
+      "edge_id": "edge-4242a98f2b9a",
+      "subject": "method-6fdb3ac414c2",
+      "predicate": "OUTPERFORMS",
+      "object": "method-a8fd06deb12a",
+      "conditions": {
+        "dataset": "Dataset D",
+        "metric": "F1",
+        "setting": "identical fine-tuning conditions",
+        "basis": "numeric_values",
+        "subject_value": 0.88,
+        "object_value": 0.85,
+        "higher_is_better": true
+      },
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "source_candidate_id": "e-outperform",
+      "evidence_ids": [
+        "evidence-0017"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "evidence-0017",
+          "owner_type": "edge",
+          "owner_id": "edge-4242a98f2b9a",
+          "doc_id": "paper-01",
+          "page": 2,
+          "section": "2 Experiments",
+          "paragraph_id": "paper-01:p0002:para002",
+          "quote": "On Dataset D, Method B achieved F1 0.88 compared with Method A 0.85 under identical fine-tuning conditions."
+        }
+      ]
+    }
+  ],
+  "subgraph": {
+    "nodes": [
+      {
+        "node_id": "method-a8fd06deb12a",
+        "type": "Method",
+        "name": "Method A",
+        "aliases": [
+          "MA"
+        ],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-method-a"
+        ],
+        "evidence_ids": [
+          "evidence-0003"
+        ]
+      },
+      {
+        "node_id": "method-6fdb3ac414c2",
+        "type": "Method",
+        "name": "Method B",
+        "aliases": [
+          "MB"
+        ],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-method-b",
+          "n-mb"
+        ],
+        "evidence_ids": [
+          "evidence-0004",
+          "evidence-0005"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "edge-4242a98f2b9a",
+        "subject": "method-6fdb3ac414c2",
+        "predicate": "OUTPERFORMS",
+        "object": "method-a8fd06deb12a",
+        "conditions": {
+          "dataset": "Dataset D",
+          "metric": "F1",
+          "setting": "identical fine-tuning conditions",
+          "basis": "numeric_values",
+          "subject_value": 0.88,
+          "object_value": 0.85,
+          "higher_is_better": true
+        },
+        "assertion_type": "author_result",
+        "evidence_strength": "direct",
+        "source_candidate_id": "e-outperform",
+        "evidence_ids": [
+          "evidence-0017"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "evidence-0017",
+      "owner_type": "edge",
+      "owner_id": "edge-4242a98f2b9a",
+      "doc_id": "paper-01",
+      "page": 2,
+      "section": "2 Experiments",
+      "paragraph_id": "paper-01:p0002:para002",
+      "quote": "On Dataset D, Method B achieved F1 0.88 compared with Method A 0.85 under identical fine-tuning conditions."
+    }
+  ],
+  "uncertainties": [
+    {
+      "review_type": "possible_same_name_conflict",
+      "reason": "Researchers with the same name were not merged without identity evidence"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/evidence-kg/candidates.schema.json",
+  "title": "EvidenceKG candidate graph",
+  "type": "object",
+  "required": ["schema_version", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "is_synthetic_example": {"type": "boolean"},
+    "theme": {"type": "string"},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "alias_links": {"type": "array", "items": {"$ref": "#/$defs/aliasLink"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["doc_id", "paragraph_id", "quote"],
+      "properties": {
+        "doc_id": {"type": "string", "minLength": 1},
+        "paragraph_id": {"type": "string", "minLength": 1},
+        "page": {"type": "integer", "minimum": 1},
+        "quote": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "evidenceList": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "node": {
+      "type": "object",
+      "required": ["candidate_id", "type", "name", "evidence"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "type": {"enum": ["Paper", "Researcher", "Method", "Task", "Dataset", "Metric", "Conclusion"]},
+        "name": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "properties": {"type": "object"},
+        "evidence": {"$ref": "#/$defs/evidenceList"}
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": ["candidate_id", "subject", "predicate", "object", "assertion_type", "evidence_strength", "evidence"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "subject": {"type": "string"},
+        "predicate": {"enum": ["USES", "EVALUATES_ON", "MEASURED_BY", "OUTPERFORMS", "SUPPORTS", "CONTRADICTS"]},
+        "object": {"type": "string"},
+        "conditions": {"type": "object"},
+        "assertion_type": {"enum": ["author_result", "cited_result", "background_mention", "hypothesis", "uncertain"]},
+        "evidence_strength": {"enum": ["direct", "indirect", "uncertain"]},
+        "evidence": {"$ref": "#/$defs/evidenceList"}
+      },
+      "additionalProperties": false
+    },
+    "aliasLink": {
+      "type": "object",
+      "required": ["source", "target", "reason", "evidence"],
+      "properties": {
+        "source": {"type": "string"},
+        "target": {"type": "string"},
+        "reason": {"type": "string", "minLength": 1},
+        "evidence": {"$ref": "#/$defs/evidenceList"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

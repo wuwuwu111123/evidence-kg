@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "paper-02",
+  "title": "Replication of Method B",
+  "source_path": "examples/paper-02.txt",
+  "source_sha256": "0a4c5f2873bdbcc46dc5d83e1ee952c4ec9c6a466e3e713220567f9056c57c8c",
+  "paragraphs": [
+    {
+      "paragraph_id": "paper-02:p0001:para001",
+      "page": 1,
+      "section": "Unsectioned",
+      "kind": "text",
+      "text": "Replication of Method B"
+    },
+    {
+      "paragraph_id": "paper-02:p0001:para002",
+      "page": 1,
+      "section": "1 Methods",
+      "kind": "heading",
+      "text": "1 Methods"
+    },
+    {
+      "paragraph_id": "paper-02:p0001:para003",
+      "page": 1,
+      "section": "1 Methods",
+      "kind": "text",
+      "text": "We evaluated Method B (MB) on Dataset D using F1. We used Method B (MB) for the replication experiment. Alex Doe reviewed the replication."
+    },
+    {
+      "paragraph_id": "paper-02:p0001:para004",
+      "page": 1,
+      "section": "2 Results",
+      "kind": "heading",
+      "text": "2 Results"
+    },
+    {
+      "paragraph_id": "paper-02:p0001:para005",
+      "page": 1,
+      "section": "2 Results",
+      "kind": "text",
+      "text": "Under the replication setting, Method B (MB) achieved F1 0.90 on Dataset D."
+    }
+  ]
+}

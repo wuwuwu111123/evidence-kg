@@ -1,0 +1,97 @@
+{
+  "query": {
+    "type": "conclusion",
+    "conclusion": "Conclusion C: attention improves citation classification"
+  },
+  "answer": "找到 1 条支持关系和 0 条冲突关系。",
+  "edges": [
+    {
+      "edge_id": "edge-20939b501864",
+      "subject": "paper-e093065b9461",
+      "predicate": "SUPPORTS",
+      "object": "conclusion-50f279d39ea0",
+      "conditions": {},
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "source_candidate_id": "e-support-c",
+      "evidence_ids": [
+        "evidence-0018"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "evidence-0018",
+          "owner_type": "edge",
+          "owner_id": "edge-20939b501864",
+          "doc_id": "paper-01",
+          "page": 2,
+          "section": "2 Experiments",
+          "paragraph_id": "paper-01:p0002:para003",
+          "quote": "This experiment supports Conclusion C: attention improves citation classification."
+        }
+      ]
+    }
+  ],
+  "subgraph": {
+    "nodes": [
+      {
+        "node_id": "paper-e093065b9461",
+        "type": "Paper",
+        "name": "Evidence Graphs for Scientific Comparison",
+        "aliases": [],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-paper-01"
+        ],
+        "evidence_ids": [
+          "evidence-0001"
+        ]
+      },
+      {
+        "node_id": "conclusion-50f279d39ea0",
+        "type": "Conclusion",
+        "name": "Conclusion C: attention improves citation classification",
+        "aliases": [],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-conclusion-c"
+        ],
+        "evidence_ids": [
+          "evidence-0008"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "edge-20939b501864",
+        "subject": "paper-e093065b9461",
+        "predicate": "SUPPORTS",
+        "object": "conclusion-50f279d39ea0",
+        "conditions": {},
+        "assertion_type": "author_result",
+        "evidence_strength": "direct",
+        "source_candidate_id": "e-support-c",
+        "evidence_ids": [
+          "evidence-0018"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "evidence-0018",
+      "owner_type": "edge",
+      "owner_id": "edge-20939b501864",
+      "doc_id": "paper-01",
+      "page": 2,
+      "section": "2 Experiments",
+      "paragraph_id": "paper-01:p0002:para003",
+      "quote": "This experiment supports Conclusion C: attention improves citation classification."
+    }
+  ],
+  "uncertainties": [
+    {
+      "review_type": "possible_same_name_conflict",
+      "reason": "Researchers with the same name were not merged without identity evidence"
+    }
+  ]
+}

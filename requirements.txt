@@ -1,0 +1,2 @@
+# No mandatory third-party dependencies. Python 3.9+ standard library is sufficient.
+# Optional PDF dependencies are listed separately in requirements-pdf.txt.

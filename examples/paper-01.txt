@@ -1,0 +1,11 @@
+[PAGE 1]
+Evidence Graphs for Scientific Comparison
+
+1 Introduction
+We propose Method A (MA) for citation classification. Dataset D is a benchmark for citation classification. F1 is the evaluation metric. Alex Doe designed the experiment.
+
+[PAGE 2]
+2 Experiments
+We used Method B on Dataset D. On Dataset D, Method B achieved F1 0.88 compared with Method A 0.85 under identical fine-tuning conditions.
+
+This experiment supports Conclusion C: attention improves citation classification.

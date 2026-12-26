@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "paper-01",
+  "title": "Evidence Graphs for Scientific Comparison",
+  "source_path": "examples/paper-01.txt",
+  "source_sha256": "e072df83c05e18916abf0795fd72fc6b1b898b68d2f02761de6e4261b9ed525b",
+  "paragraphs": [
+    {
+      "paragraph_id": "paper-01:p0001:para001",
+      "page": 1,
+      "section": "Unsectioned",
+      "kind": "text",
+      "text": "Evidence Graphs for Scientific Comparison"
+    },
+    {
+      "paragraph_id": "paper-01:p0001:para002",
+      "page": 1,
+      "section": "1 Introduction",
+      "kind": "heading",
+      "text": "1 Introduction"
+    },
+    {
+      "paragraph_id": "paper-01:p0001:para003",
+      "page": 1,
+      "section": "1 Introduction",
+      "kind": "text",
+      "text": "We propose Method A (MA) for citation classification. Dataset D is a benchmark for citation classification. F1 is the evaluation metric. Alex Doe designed the experiment."
+    },
+    {
+      "paragraph_id": "paper-01:p0002:para001",
+      "page": 2,
+      "section": "2 Experiments",
+      "kind": "heading",
+      "text": "2 Experiments"
+    },
+    {
+      "paragraph_id": "paper-01:p0002:para002",
+      "page": 2,
+      "section": "2 Experiments",
+      "kind": "text",
+      "text": "We used Method B on Dataset D. On Dataset D, Method B achieved F1 0.88 compared with Method A 0.85 under identical fine-tuning conditions."
+    },
+    {
+      "paragraph_id": "paper-01:p0002:para003",
+      "page": 2,
+      "section": "2 Experiments",
+      "kind": "text",
+      "text": "This experiment supports Conclusion C: attention improves citation classification."
+    }
+  ]
+}

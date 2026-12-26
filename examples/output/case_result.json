@@ -1,0 +1,766 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-demo-01",
+  "is_synthetic_example": true,
+  "input": {
+    "case_id": "synthetic-demo-01",
+    "documents": [
+      {
+        "doc_id": "paper-01",
+        "title": "Evidence Graphs for Scientific Comparison",
+        "source_sha256": "e072df83c05e18916abf0795fd72fc6b1b898b68d2f02761de6e4261b9ed525b"
+      },
+      {
+        "doc_id": "paper-02",
+        "title": "Replication of Method B",
+        "source_sha256": "0a4c5f2873bdbcc46dc5d83e1ee952c4ec9c6a466e3e713220567f9056c57c8c"
+      }
+    ]
+  },
+  "run_status": {
+    "status": "partial",
+    "issue_type": "none",
+    "reason": "已输出可核验部分，仍有缺失、拒绝候选或待复核项需要人工处理。"
+  },
+  "main_result": {
+    "theme": "Evidence-bound comparison of citation classification methods",
+    "graph_summary": {
+      "nodes": 9,
+      "edges": 7,
+      "evidence": 18,
+      "alias_merges": 1,
+      "rejected": 0,
+      "review": 1,
+      "conflicts": 0
+    },
+    "task_result": null,
+    "queries": [
+      {
+        "query": {
+          "type": "compare",
+          "method": "Method B",
+          "dataset": "Dataset D",
+          "metric": "F1",
+          "direction": "outperforms"
+        },
+        "answer": "找到 1 条有直接证据的比较关系。",
+        "edges": [
+          {
+            "edge_id": "edge-4242a98f2b9a",
+            "subject": "method-6fdb3ac414c2",
+            "predicate": "OUTPERFORMS",
+            "object": "method-a8fd06deb12a",
+            "conditions": {
+              "dataset": "Dataset D",
+              "metric": "F1",
+              "setting": "identical fine-tuning conditions",
+              "basis": "numeric_values",
+              "subject_value": 0.88,
+              "object_value": 0.85,
+              "higher_is_better": true
+            },
+            "assertion_type": "author_result",
+            "evidence_strength": "direct",
+            "source_candidate_id": "e-outperform",
+            "evidence_ids": [
+              "evidence-0017"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "evidence-0017",
+                "owner_type": "edge",
+                "owner_id": "edge-4242a98f2b9a",
+                "doc_id": "paper-01",
+                "page": 2,
+                "section": "2 Experiments",
+                "paragraph_id": "paper-01:p0002:para002",
+                "quote": "On Dataset D, Method B achieved F1 0.88 compared with Method A 0.85 under identical fine-tuning conditions."
+              }
+            ]
+          }
+        ],
+        "subgraph": {
+          "nodes": [
+            {
+              "node_id": "method-a8fd06deb12a",
+              "type": "Method",
+              "name": "Method A",
+              "aliases": [
+                "MA"
+              ],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-method-a"
+              ],
+              "evidence_ids": [
+                "evidence-0003"
+              ]
+            },
+            {
+              "node_id": "method-6fdb3ac414c2",
+              "type": "Method",
+              "name": "Method B",
+              "aliases": [
+                "MB"
+              ],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-method-b",
+                "n-mb"
+              ],
+              "evidence_ids": [
+                "evidence-0004",
+                "evidence-0005"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "edge_id": "edge-4242a98f2b9a",
+              "subject": "method-6fdb3ac414c2",
+              "predicate": "OUTPERFORMS",
+              "object": "method-a8fd06deb12a",
+              "conditions": {
+                "dataset": "Dataset D",
+                "metric": "F1",
+                "setting": "identical fine-tuning conditions",
+                "basis": "numeric_values",
+                "subject_value": 0.88,
+                "object_value": 0.85,
+                "higher_is_better": true
+              },
+              "assertion_type": "author_result",
+              "evidence_strength": "direct",
+              "source_candidate_id": "e-outperform",
+              "evidence_ids": [
+                "evidence-0017"
+              ]
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "evidence_id": "evidence-0017",
+            "owner_type": "edge",
+            "owner_id": "edge-4242a98f2b9a",
+            "doc_id": "paper-01",
+            "page": 2,
+            "section": "2 Experiments",
+            "paragraph_id": "paper-01:p0002:para002",
+            "quote": "On Dataset D, Method B achieved F1 0.88 compared with Method A 0.85 under identical fine-tuning conditions."
+          }
+        ],
+        "uncertainties": [
+          {
+            "review_type": "possible_same_name_conflict",
+            "reason": "Researchers with the same name were not merged without identity evidence"
+          }
+        ]
+      },
+      {
+        "query": {
+          "type": "conclusion",
+          "conclusion": "Conclusion C: attention improves citation classification"
+        },
+        "answer": "找到 1 条支持关系和 0 条冲突关系。",
+        "edges": [
+          {
+            "edge_id": "edge-20939b501864",
+            "subject": "paper-e093065b9461",
+            "predicate": "SUPPORTS",
+            "object": "conclusion-50f279d39ea0",
+            "conditions": {},
+            "assertion_type": "author_result",
+            "evidence_strength": "direct",
+            "source_candidate_id": "e-support-c",
+            "evidence_ids": [
+              "evidence-0018"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "evidence-0018",
+                "owner_type": "edge",
+                "owner_id": "edge-20939b501864",
+                "doc_id": "paper-01",
+                "page": 2,
+                "section": "2 Experiments",
+                "paragraph_id": "paper-01:p0002:para003",
+                "quote": "This experiment supports Conclusion C: attention improves citation classification."
+              }
+            ]
+          }
+        ],
+        "subgraph": {
+          "nodes": [
+            {
+              "node_id": "paper-e093065b9461",
+              "type": "Paper",
+              "name": "Evidence Graphs for Scientific Comparison",
+              "aliases": [],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-paper-01"
+              ],
+              "evidence_ids": [
+                "evidence-0001"
+              ]
+            },
+            {
+              "node_id": "conclusion-50f279d39ea0",
+              "type": "Conclusion",
+              "name": "Conclusion C: attention improves citation classification",
+              "aliases": [],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-conclusion-c"
+              ],
+              "evidence_ids": [
+                "evidence-0008"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "edge_id": "edge-20939b501864",
+              "subject": "paper-e093065b9461",
+              "predicate": "SUPPORTS",
+              "object": "conclusion-50f279d39ea0",
+              "conditions": {},
+              "assertion_type": "author_result",
+              "evidence_strength": "direct",
+              "source_candidate_id": "e-support-c",
+              "evidence_ids": [
+                "evidence-0018"
+              ]
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "evidence_id": "evidence-0018",
+            "owner_type": "edge",
+            "owner_id": "edge-20939b501864",
+            "doc_id": "paper-01",
+            "page": 2,
+            "section": "2 Experiments",
+            "paragraph_id": "paper-01:p0002:para003",
+            "quote": "This experiment supports Conclusion C: attention improves citation classification."
+          }
+        ],
+        "uncertainties": [
+          {
+            "review_type": "possible_same_name_conflict",
+            "reason": "Researchers with the same name were not merged without identity evidence"
+          }
+        ]
+      },
+      {
+        "query": {
+          "type": "usage",
+          "method": "MB",
+          "task": null
+        },
+        "answer": "找到 2 条使用关系、1 条评估关系和 1 条指标关系。",
+        "edges": [
+          {
+            "edge_id": "edge-5de6994f4961",
+            "subject": "paper-e093065b9461",
+            "predicate": "USES",
+            "object": "method-6fdb3ac414c2",
+            "conditions": {},
+            "assertion_type": "author_result",
+            "evidence_strength": "direct",
+            "source_candidate_id": "e-use-b-01",
+            "evidence_ids": [
+              "evidence-0013"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "evidence-0013",
+                "owner_type": "edge",
+                "owner_id": "edge-5de6994f4961",
+                "doc_id": "paper-01",
+                "page": 2,
+                "section": "2 Experiments",
+                "paragraph_id": "paper-01:p0002:para002",
+                "quote": "We used Method B on Dataset D."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge-eea5f62fd376",
+            "subject": "paper-9a1033c3f5bf",
+            "predicate": "USES",
+            "object": "method-6fdb3ac414c2",
+            "conditions": {},
+            "assertion_type": "author_result",
+            "evidence_strength": "direct",
+            "source_candidate_id": "e-use-b-02",
+            "evidence_ids": [
+              "evidence-0014"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "evidence-0014",
+                "owner_type": "edge",
+                "owner_id": "edge-eea5f62fd376",
+                "doc_id": "paper-02",
+                "page": 1,
+                "section": "1 Methods",
+                "paragraph_id": "paper-02:p0001:para003",
+                "quote": "We used Method B (MB) for the replication experiment."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge-eb06b18caeb5",
+            "subject": "method-6fdb3ac414c2",
+            "predicate": "EVALUATES_ON",
+            "object": "dataset-3345c476285b",
+            "conditions": {
+              "doc_id": "paper-02"
+            },
+            "assertion_type": "author_result",
+            "evidence_strength": "direct",
+            "source_candidate_id": "e-eval-b",
+            "evidence_ids": [
+              "evidence-0015"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "evidence-0015",
+                "owner_type": "edge",
+                "owner_id": "edge-eb06b18caeb5",
+                "doc_id": "paper-02",
+                "page": 1,
+                "section": "1 Methods",
+                "paragraph_id": "paper-02:p0001:para003",
+                "quote": "We evaluated Method B (MB) on Dataset D using F1."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge-0830a4f2f52f",
+            "subject": "method-6fdb3ac414c2",
+            "predicate": "MEASURED_BY",
+            "object": "metric-2c441f3dc6ac",
+            "conditions": {
+              "doc_id": "paper-02",
+              "dataset": "Dataset D"
+            },
+            "assertion_type": "author_result",
+            "evidence_strength": "direct",
+            "source_candidate_id": "e-metric-b",
+            "evidence_ids": [
+              "evidence-0016"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "evidence-0016",
+                "owner_type": "edge",
+                "owner_id": "edge-0830a4f2f52f",
+                "doc_id": "paper-02",
+                "page": 1,
+                "section": "1 Methods",
+                "paragraph_id": "paper-02:p0001:para003",
+                "quote": "We evaluated Method B (MB) on Dataset D using F1."
+              }
+            ]
+          }
+        ],
+        "subgraph": {
+          "nodes": [
+            {
+              "node_id": "paper-e093065b9461",
+              "type": "Paper",
+              "name": "Evidence Graphs for Scientific Comparison",
+              "aliases": [],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-paper-01"
+              ],
+              "evidence_ids": [
+                "evidence-0001"
+              ]
+            },
+            {
+              "node_id": "paper-9a1033c3f5bf",
+              "type": "Paper",
+              "name": "Replication of Method B",
+              "aliases": [],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-paper-02"
+              ],
+              "evidence_ids": [
+                "evidence-0002"
+              ]
+            },
+            {
+              "node_id": "method-6fdb3ac414c2",
+              "type": "Method",
+              "name": "Method B",
+              "aliases": [
+                "MB"
+              ],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-method-b",
+                "n-mb"
+              ],
+              "evidence_ids": [
+                "evidence-0004",
+                "evidence-0005"
+              ]
+            },
+            {
+              "node_id": "dataset-3345c476285b",
+              "type": "Dataset",
+              "name": "Dataset D",
+              "aliases": [],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-dataset-d"
+              ],
+              "evidence_ids": [
+                "evidence-0006"
+              ]
+            },
+            {
+              "node_id": "metric-2c441f3dc6ac",
+              "type": "Metric",
+              "name": "F1",
+              "aliases": [],
+              "properties": {},
+              "source_candidate_ids": [
+                "n-metric-f1"
+              ],
+              "evidence_ids": [
+                "evidence-0007"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "edge_id": "edge-5de6994f4961",
+              "subject": "paper-e093065b9461",
+              "predicate": "USES",
+              "object": "method-6fdb3ac414c2",
+              "conditions": {},
+              "assertion_type": "author_result",
+              "evidence_strength": "direct",
+              "source_candidate_id": "e-use-b-01",
+              "evidence_ids": [
+                "evidence-0013"
+              ]
+            },
+            {
+              "edge_id": "edge-eea5f62fd376",
+              "subject": "paper-9a1033c3f5bf",
+              "predicate": "USES",
+              "object": "method-6fdb3ac414c2",
+              "conditions": {},
+              "assertion_type": "author_result",
+              "evidence_strength": "direct",
+              "source_candidate_id": "e-use-b-02",
+              "evidence_ids": [
+                "evidence-0014"
+              ]
+            },
+            {
+              "edge_id": "edge-eb06b18caeb5",
+              "subject": "method-6fdb3ac414c2",
+              "predicate": "EVALUATES_ON",
+              "object": "dataset-3345c476285b",
+              "conditions": {
+                "doc_id": "paper-02"
+              },
+              "assertion_type": "author_result",
+              "evidence_strength": "direct",
+              "source_candidate_id": "e-eval-b",
+              "evidence_ids": [
+                "evidence-0015"
+              ]
+            },
+            {
+              "edge_id": "edge-0830a4f2f52f",
+              "subject": "method-6fdb3ac414c2",
+              "predicate": "MEASURED_BY",
+              "object": "metric-2c441f3dc6ac",
+              "conditions": {
+                "doc_id": "paper-02",
+                "dataset": "Dataset D"
+              },
+              "assertion_type": "author_result",
+              "evidence_strength": "direct",
+              "source_candidate_id": "e-metric-b",
+              "evidence_ids": [
+                "evidence-0016"
+              ]
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "evidence_id": "evidence-0013",
+            "owner_type": "edge",
+            "owner_id": "edge-5de6994f4961",
+            "doc_id": "paper-01",
+            "page": 2,
+            "section": "2 Experiments",
+            "paragraph_id": "paper-01:p0002:para002",
+            "quote": "We used Method B on Dataset D."
+          },
+          {
+            "evidence_id": "evidence-0014",
+            "owner_type": "edge",
+            "owner_id": "edge-eea5f62fd376",
+            "doc_id": "paper-02",
+            "page": 1,
+            "section": "1 Methods",
+            "paragraph_id": "paper-02:p0001:para003",
+            "quote": "We used Method B (MB) for the replication experiment."
+          },
+          {
+            "evidence_id": "evidence-0015",
+            "owner_type": "edge",
+            "owner_id": "edge-eb06b18caeb5",
+            "doc_id": "paper-02",
+            "page": 1,
+            "section": "1 Methods",
+            "paragraph_id": "paper-02:p0001:para003",
+            "quote": "We evaluated Method B (MB) on Dataset D using F1."
+          },
+          {
+            "evidence_id": "evidence-0016",
+            "owner_type": "edge",
+            "owner_id": "edge-0830a4f2f52f",
+            "doc_id": "paper-02",
+            "page": 1,
+            "section": "1 Methods",
+            "paragraph_id": "paper-02:p0001:para003",
+            "quote": "We evaluated Method B (MB) on Dataset D using F1."
+          }
+        ],
+        "uncertainties": [
+          {
+            "review_type": "possible_same_name_conflict",
+            "reason": "Researchers with the same name were not merged without identity evidence"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "evidence-0001",
+      "owner_type": "node",
+      "owner_id": "paper-e093065b9461",
+      "doc_id": "paper-01",
+      "page": 1,
+      "section": "Unsectioned",
+      "paragraph_id": "paper-01:p0001:para001",
+      "quote": "Evidence Graphs for Scientific Comparison"
+    },
+    {
+      "evidence_id": "evidence-0002",
+      "owner_type": "node",
+      "owner_id": "paper-9a1033c3f5bf",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "Unsectioned",
+      "paragraph_id": "paper-02:p0001:para001",
+      "quote": "Replication of Method B"
+    },
+    {
+      "evidence_id": "evidence-0003",
+      "owner_type": "node",
+      "owner_id": "method-a8fd06deb12a",
+      "doc_id": "paper-01",
+      "page": 1,
+      "section": "1 Introduction",
+      "paragraph_id": "paper-01:p0001:para003",
+      "quote": "Method A (MA)"
+    },
+    {
+      "evidence_id": "evidence-0004",
+      "owner_type": "node",
+      "owner_id": "method-6fdb3ac414c2",
+      "doc_id": "paper-01",
+      "page": 2,
+      "section": "2 Experiments",
+      "paragraph_id": "paper-01:p0002:para002",
+      "quote": "Method B"
+    },
+    {
+      "evidence_id": "evidence-0005",
+      "owner_type": "node",
+      "owner_id": "method-6fdb3ac414c2",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "Method B (MB)"
+    },
+    {
+      "evidence_id": "evidence-0006",
+      "owner_type": "node",
+      "owner_id": "dataset-3345c476285b",
+      "doc_id": "paper-01",
+      "page": 1,
+      "section": "1 Introduction",
+      "paragraph_id": "paper-01:p0001:para003",
+      "quote": "Dataset D"
+    },
+    {
+      "evidence_id": "evidence-0007",
+      "owner_type": "node",
+      "owner_id": "metric-2c441f3dc6ac",
+      "doc_id": "paper-01",
+      "page": 1,
+      "section": "1 Introduction",
+      "paragraph_id": "paper-01:p0001:para003",
+      "quote": "F1"
+    },
+    {
+      "evidence_id": "evidence-0008",
+      "owner_type": "node",
+      "owner_id": "conclusion-50f279d39ea0",
+      "doc_id": "paper-01",
+      "page": 2,
+      "section": "2 Experiments",
+      "paragraph_id": "paper-01:p0002:para003",
+      "quote": "Conclusion C: attention improves citation classification"
+    },
+    {
+      "evidence_id": "evidence-0009",
+      "owner_type": "node",
+      "owner_id": "researcher-77ec21919064",
+      "doc_id": "paper-01",
+      "page": 1,
+      "section": "1 Introduction",
+      "paragraph_id": "paper-01:p0001:para003",
+      "quote": "Alex Doe"
+    },
+    {
+      "evidence_id": "evidence-0010",
+      "owner_type": "node",
+      "owner_id": "researcher-d97661b11d12",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "Alex Doe"
+    },
+    {
+      "evidence_id": "evidence-0011",
+      "owner_type": "alias",
+      "owner_id": "alias-0001",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "Method B (MB)"
+    },
+    {
+      "evidence_id": "evidence-0012",
+      "owner_type": "edge",
+      "owner_id": "edge-8367ed293dab",
+      "doc_id": "paper-01",
+      "page": 1,
+      "section": "1 Introduction",
+      "paragraph_id": "paper-01:p0001:para003",
+      "quote": "We propose Method A (MA) for citation classification."
+    },
+    {
+      "evidence_id": "evidence-0013",
+      "owner_type": "edge",
+      "owner_id": "edge-5de6994f4961",
+      "doc_id": "paper-01",
+      "page": 2,
+      "section": "2 Experiments",
+      "paragraph_id": "paper-01:p0002:para002",
+      "quote": "We used Method B on Dataset D."
+    },
+    {
+      "evidence_id": "evidence-0014",
+      "owner_type": "edge",
+      "owner_id": "edge-eea5f62fd376",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "We used Method B (MB) for the replication experiment."
+    },
+    {
+      "evidence_id": "evidence-0015",
+      "owner_type": "edge",
+      "owner_id": "edge-eb06b18caeb5",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "We evaluated Method B (MB) on Dataset D using F1."
+    },
+    {
+      "evidence_id": "evidence-0016",
+      "owner_type": "edge",
+      "owner_id": "edge-0830a4f2f52f",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "We evaluated Method B (MB) on Dataset D using F1."
+    },
+    {
+      "evidence_id": "evidence-0017",
+      "owner_type": "edge",
+      "owner_id": "edge-4242a98f2b9a",
+      "doc_id": "paper-01",
+      "page": 2,
+      "section": "2 Experiments",
+      "paragraph_id": "paper-01:p0002:para002",
+      "quote": "On Dataset D, Method B achieved F1 0.88 compared with Method A 0.85 under identical fine-tuning conditions."
+    },
+    {
+      "evidence_id": "evidence-0018",
+      "owner_type": "edge",
+      "owner_id": "edge-20939b501864",
+      "doc_id": "paper-01",
+      "page": 2,
+      "section": "2 Experiments",
+      "paragraph_id": "paper-01:p0002:para003",
+      "quote": "This experiment supports Conclusion C: attention improves citation classification."
+    }
+  ],
+  "uncertainties": {
+    "missing_material": [],
+    "undetermined": [
+      "Whether the two Alex Doe records represent the same person"
+    ],
+    "rejected": [],
+    "review": [
+      {
+        "review_type": "possible_same_name_conflict",
+        "normalized_name": "alex doe",
+        "node_ids": [
+          "researcher-77ec21919064",
+          "researcher-d97661b11d12"
+        ],
+        "reason": "Researchers with the same name were not merged without identity evidence"
+      }
+    ],
+    "conflicts": []
+  },
+  "handoff": [
+    {
+      "location": "researcher-77ec21919064, researcher-d97661b11d12",
+      "reason": "Researchers with the same name were not merged without identity evidence"
+    }
+  ],
+  "outputs": {
+    "graph_json": "graph.json",
+    "graphml": "graph.graphml",
+    "report": "report.md"
+  }
+}

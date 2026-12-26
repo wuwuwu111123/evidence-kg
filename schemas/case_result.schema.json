@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceKG per-case structured result",
+  "type": "object",
+  "required": ["schema_version", "case_id", "is_synthetic_example", "input", "run_status", "main_result", "evidence", "uncertainties", "handoff", "outputs"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "case_id": {"type": "string", "minLength": 1},
+    "is_synthetic_example": {"type": "boolean"},
+    "input": {
+      "type": "object",
+      "required": ["case_id", "documents"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "documents": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "run_status": {
+      "type": "object",
+      "required": ["status", "issue_type", "reason"],
+      "properties": {
+        "status": {"enum": ["success", "partial", "unresolved", "refused", "failed"]},
+        "issue_type": {"enum": ["none", "missing_material", "insufficient_evidence", "parse_failure", "validation_failure", "runtime_failure", "policy_refusal", "other"]},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "main_result": {"type": "object"},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "uncertainties": {
+      "type": "object",
+      "required": ["missing_material", "undetermined", "rejected", "review", "conflicts"],
+      "properties": {
+        "missing_material": {"type": "array"},
+        "undetermined": {"type": "array"},
+        "rejected": {"type": "array"},
+        "review": {"type": "array"},
+        "conflicts": {"type": "array"}
+      }
+    },
+    "handoff": {"type": "array"},
+    "outputs": {"type": "object"}
+  }
+}

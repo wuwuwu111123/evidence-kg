@@ -1,0 +1,295 @@
+{
+  "query": {
+    "type": "usage",
+    "method": "MB",
+    "task": null
+  },
+  "answer": "找到 2 条使用关系、1 条评估关系和 1 条指标关系。",
+  "edges": [
+    {
+      "edge_id": "edge-5de6994f4961",
+      "subject": "paper-e093065b9461",
+      "predicate": "USES",
+      "object": "method-6fdb3ac414c2",
+      "conditions": {},
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "source_candidate_id": "e-use-b-01",
+      "evidence_ids": [
+        "evidence-0013"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "evidence-0013",
+          "owner_type": "edge",
+          "owner_id": "edge-5de6994f4961",
+          "doc_id": "paper-01",
+          "page": 2,
+          "section": "2 Experiments",
+          "paragraph_id": "paper-01:p0002:para002",
+          "quote": "We used Method B on Dataset D."
+        }
+      ]
+    },
+    {
+      "edge_id": "edge-eea5f62fd376",
+      "subject": "paper-9a1033c3f5bf",
+      "predicate": "USES",
+      "object": "method-6fdb3ac414c2",
+      "conditions": {},
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "source_candidate_id": "e-use-b-02",
+      "evidence_ids": [
+        "evidence-0014"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "evidence-0014",
+          "owner_type": "edge",
+          "owner_id": "edge-eea5f62fd376",
+          "doc_id": "paper-02",
+          "page": 1,
+          "section": "1 Methods",
+          "paragraph_id": "paper-02:p0001:para003",
+          "quote": "We used Method B (MB) for the replication experiment."
+        }
+      ]
+    },
+    {
+      "edge_id": "edge-eb06b18caeb5",
+      "subject": "method-6fdb3ac414c2",
+      "predicate": "EVALUATES_ON",
+      "object": "dataset-3345c476285b",
+      "conditions": {
+        "doc_id": "paper-02"
+      },
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "source_candidate_id": "e-eval-b",
+      "evidence_ids": [
+        "evidence-0015"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "evidence-0015",
+          "owner_type": "edge",
+          "owner_id": "edge-eb06b18caeb5",
+          "doc_id": "paper-02",
+          "page": 1,
+          "section": "1 Methods",
+          "paragraph_id": "paper-02:p0001:para003",
+          "quote": "We evaluated Method B (MB) on Dataset D using F1."
+        }
+      ]
+    },
+    {
+      "edge_id": "edge-0830a4f2f52f",
+      "subject": "method-6fdb3ac414c2",
+      "predicate": "MEASURED_BY",
+      "object": "metric-2c441f3dc6ac",
+      "conditions": {
+        "doc_id": "paper-02",
+        "dataset": "Dataset D"
+      },
+      "assertion_type": "author_result",
+      "evidence_strength": "direct",
+      "source_candidate_id": "e-metric-b",
+      "evidence_ids": [
+        "evidence-0016"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "evidence-0016",
+          "owner_type": "edge",
+          "owner_id": "edge-0830a4f2f52f",
+          "doc_id": "paper-02",
+          "page": 1,
+          "section": "1 Methods",
+          "paragraph_id": "paper-02:p0001:para003",
+          "quote": "We evaluated Method B (MB) on Dataset D using F1."
+        }
+      ]
+    }
+  ],
+  "subgraph": {
+    "nodes": [
+      {
+        "node_id": "paper-e093065b9461",
+        "type": "Paper",
+        "name": "Evidence Graphs for Scientific Comparison",
+        "aliases": [],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-paper-01"
+        ],
+        "evidence_ids": [
+          "evidence-0001"
+        ]
+      },
+      {
+        "node_id": "paper-9a1033c3f5bf",
+        "type": "Paper",
+        "name": "Replication of Method B",
+        "aliases": [],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-paper-02"
+        ],
+        "evidence_ids": [
+          "evidence-0002"
+        ]
+      },
+      {
+        "node_id": "method-6fdb3ac414c2",
+        "type": "Method",
+        "name": "Method B",
+        "aliases": [
+          "MB"
+        ],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-method-b",
+          "n-mb"
+        ],
+        "evidence_ids": [
+          "evidence-0004",
+          "evidence-0005"
+        ]
+      },
+      {
+        "node_id": "dataset-3345c476285b",
+        "type": "Dataset",
+        "name": "Dataset D",
+        "aliases": [],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-dataset-d"
+        ],
+        "evidence_ids": [
+          "evidence-0006"
+        ]
+      },
+      {
+        "node_id": "metric-2c441f3dc6ac",
+        "type": "Metric",
+        "name": "F1",
+        "aliases": [],
+        "properties": {},
+        "source_candidate_ids": [
+          "n-metric-f1"
+        ],
+        "evidence_ids": [
+          "evidence-0007"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "edge-5de6994f4961",
+        "subject": "paper-e093065b9461",
+        "predicate": "USES",
+        "object": "method-6fdb3ac414c2",
+        "conditions": {},
+        "assertion_type": "author_result",
+        "evidence_strength": "direct",
+        "source_candidate_id": "e-use-b-01",
+        "evidence_ids": [
+          "evidence-0013"
+        ]
+      },
+      {
+        "edge_id": "edge-eea5f62fd376",
+        "subject": "paper-9a1033c3f5bf",
+        "predicate": "USES",
+        "object": "method-6fdb3ac414c2",
+        "conditions": {},
+        "assertion_type": "author_result",
+        "evidence_strength": "direct",
+        "source_candidate_id": "e-use-b-02",
+        "evidence_ids": [
+          "evidence-0014"
+        ]
+      },
+      {
+        "edge_id": "edge-eb06b18caeb5",
+        "subject": "method-6fdb3ac414c2",
+        "predicate": "EVALUATES_ON",
+        "object": "dataset-3345c476285b",
+        "conditions": {
+          "doc_id": "paper-02"
+        },
+        "assertion_type": "author_result",
+        "evidence_strength": "direct",
+        "source_candidate_id": "e-eval-b",
+        "evidence_ids": [
+          "evidence-0015"
+        ]
+      },
+      {
+        "edge_id": "edge-0830a4f2f52f",
+        "subject": "method-6fdb3ac414c2",
+        "predicate": "MEASURED_BY",
+        "object": "metric-2c441f3dc6ac",
+        "conditions": {
+          "doc_id": "paper-02",
+          "dataset": "Dataset D"
+        },
+        "assertion_type": "author_result",
+        "evidence_strength": "direct",
+        "source_candidate_id": "e-metric-b",
+        "evidence_ids": [
+          "evidence-0016"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "evidence-0013",
+      "owner_type": "edge",
+      "owner_id": "edge-5de6994f4961",
+      "doc_id": "paper-01",
+      "page": 2,
+      "section": "2 Experiments",
+      "paragraph_id": "paper-01:p0002:para002",
+      "quote": "We used Method B on Dataset D."
+    },
+    {
+      "evidence_id": "evidence-0014",
+      "owner_type": "edge",
+      "owner_id": "edge-eea5f62fd376",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "We used Method B (MB) for the replication experiment."
+    },
+    {
+      "evidence_id": "evidence-0015",
+      "owner_type": "edge",
+      "owner_id": "edge-eb06b18caeb5",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "We evaluated Method B (MB) on Dataset D using F1."
+    },
+    {
+      "evidence_id": "evidence-0016",
+      "owner_type": "edge",
+      "owner_id": "edge-0830a4f2f52f",
+      "doc_id": "paper-02",
+      "page": 1,
+      "section": "1 Methods",
+      "paragraph_id": "paper-02:p0001:para003",
+      "quote": "We evaluated Method B (MB) on Dataset D using F1."
+    }
+  ],
+  "uncertainties": [
+    {
+      "review_type": "possible_same_name_conflict",
+      "reason": "Researchers with the same name were not merged without identity evidence"
+    }
+  ]
+}
